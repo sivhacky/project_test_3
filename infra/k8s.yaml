@@ -1,0 +1,21 @@
+# infra/k8s.yaml — DELIBERATELY VULNERABLE TEST FIXTURE.
+apiVersion: v1
+kind: Pod
+metadata: { name: vault }
+spec:
+  containers:
+    - name: app
+      image: vault:latest                 # VULN(mutable-latest-tag)
+      securityContext:
+        privileged: true                   # VULN(privileged-container)
+        runAsUser: 0                        # VULN(runs-as-root)
+        allowPrivilegeEscalation: true      # VULN(privilege-escalation)
+      env:
+        - name: DB_PASSWORD
+          value: "SuperSecret_DB_Pa55word!" # VULN(secret-in-env)
+      volumeMounts:
+        - name: host
+          mountPath: /host
+  volumes:
+    - name: host
+      hostPath: { path: / }                 # VULN(hostpath-root-mount)

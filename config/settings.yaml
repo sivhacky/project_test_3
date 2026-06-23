@@ -1,0 +1,12 @@
+# config/settings.yaml — DELIBERATELY VULNERABLE TEST FIXTURE.
+# VULN(secrets-in-config): credentials committed in config
+database:
+  password: SuperSecret_DB_Pa55word!        # VULN(hardcoded-secret)
+jwt:
+  secret: hardcoded_jwt_signing_key_2024     # VULN(hardcoded-secret)
+  algorithms: [HS256, none]                  # VULN(jwt-none-alg)
+aws:
+  access_key_id: AKIAIOSFODNN7EXAMPLE         # VULN(hardcoded-secret)
+  secret_access_key: wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+debug: true                                   # VULN(debug-enabled)
+tls_verify: false                             # VULN(tls-verification-disabled)

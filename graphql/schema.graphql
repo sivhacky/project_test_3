@@ -1,0 +1,9 @@
+# graphql/schema.graphql — DELIBERATELY VULNERABLE TEST FIXTURE.
+# VULN(over-exposed-fields): sensitive fields exposed in the public schema
+type User { id: ID!, username: String!, password: String!, ssn: String!, role: String! } # VULN(sensitive-field-exposure)
+type Query {
+  user(id: ID!): User
+  search(filter: String!): [User]          # filter passed raw to a query -> injection
+  raw(sql: String!): String                # VULN(arbitrary-query-field)
+}
+type Mutation { update(input: String!): User }   # VULN(mass-assignment-input)
